@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>SPL Akademi Pro | Başarıya Hazırlan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #2563eb; --secondary: #3b82f6; --accent: #f59e0b; 
+            --success: #10b981; --danger: #ef4444; --bg: #f1f5f9; --text: #1e293b;
+            --card-bg: #ffffff; --border: #e2e8f0; --white: #ffffff;
+            --success-bg: #d1fae5;
+        }
+        body.dark-mode { 
+            --bg: #0f172a; --text: #f8fafc; --card-bg: #1e293b; --border: #334155; --success-bg: #064e3b;
+        }
+
+        * { box-sizing:border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background:var(--bg); margin:0; color:var(--text); line-height:1.6; transition: 0.3s; }
+
+        .hero { 
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); 
+            color: var(--white); padding: 40px 20px; text-align: left; 
+            border-bottom-left-radius: 30px; border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2); position: relative; overflow: hidden;
+        }
+        .hero h1 { margin: 0; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
+        .hero p { margin: 5px 0 0 0; opacity: 0.9; font-size: 0.95rem; }
+        .quote-box {
+            margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1);
+            border-radius: 15px; border-left: 4px solid var(--accent); font-style: italic; font-size: 0.85rem;
+        }
+
+        .container { max-width: 600px; margin: -20px auto 0; padding: 0 20px 100px; }
+
+        .lesson-grid { display: grid; gap: 15px; margin-top: 20px; }
+        .lesson-card { 
+            background: var(--card-bg); padding: 20px; border-radius: 20px; 
+            display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+        .lesson-card:hover { transform: translateY(-5px); border-color: var(--secondary); }
+        
+        .lesson-card.completed-card { background: var(--success-bg); border-color: var(--success); }
+        .topic-header.completed-header { background: var(--success-bg); border-left-color: var(--success); }
+
+        .lesson-info { display: flex; align-items: center; gap: 15px; flex: 1; }
+        .lesson-icon { 
+            width: 50px; height: 50px; background: #eff6ff; color: var(--primary);
+            border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+        .lesson-text h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
+        .lesson-text span { font-size: 0.8rem; color: #64748b; font-weight: 500; }
+        
+        .arrow-icon { width: 30px; height: 30px; border-radius: 50%; background: #f8fafc; display: flex; align-items: center; justify-content: center; color: var(--primary); margin-left: 10px; }
+
+        .check-icon { font-size: 1.8rem; color: #cbd5e1; cursor: pointer; transition: 0.2s; padding: 15px 25px; margin-right: -15px; position: relative; z-index: 10; }
+        .check-icon.completed { color: var(--success) !important; transform: scale(1.1); }
+
+        .top-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-top: 20px; }
+        .nav-icon-btn { background: var(--card-bg); border: 1px solid var(--border); padding: 10px 15px; border-radius: 12px; cursor: pointer; color: var(--text); font-weight: bold; }
+        
+        .tab-container { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { 
+            flex: 1; padding: 14px; border-radius: 15px; border: 1px solid var(--border);
+            background: var(--card-bg); cursor: pointer; font-weight: 700; transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+
+        .section-content { background: var(--card-bg); border-radius: 20px; padding: 20px; border: 1px solid var(--border); }
+        
+        .analysis-box { background: var(--danger); color: white; padding: 15px; border-radius: 15px; margin-bottom: 15px; font-size: 0.85rem; }
+        .analysis-item { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.2); padding: 5px 0; }
+
+        .q-counter { font-size: 0.9rem; color: var(--primary); font-weight: 800; background: #eff6ff; padding: 5px 12px; border-radius: 10px; border: 1px solid #dbeafe; }
+
+        .option { padding:15px; border:2px solid var(--border); border-radius:12px; margin-bottom:10px; cursor:pointer; transition: 0.2s; font-weight: 500; }
+        .option.selected { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+        .selected-correct { background:#d1fae5!important; border-color:var(--success)!important; color:#065f46; }
+        .selected-wrong { background:#fee2e2!important; border-color:var(--danger)!important; color:#991b1b; }
+
+        .btn-blue { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; }
+        
+        .hidden { display: none !important; }
+        .topic-header { background: var(--bg); padding: 15px; cursor: pointer; font-weight: 700; border-radius: 12px; margin-bottom: 8px; font-size: 0.9rem; border-left: 4px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
+        .test-group-label { font-size: 0.8rem; color: var(--primary); font-weight: 800; margin: 15px 0 10px 5px; text-transform: uppercase; }
+        
+        .mode-toggle { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); border: none; padding: 8px 12px; border-radius: 10px; color: white; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+        .fav-btn { border:none; background:none; cursor:pointer; font-size:1.5rem; float:right; opacity: 0.3; }
+        .fav-btn.active { opacity: 1; }
+
+        /* Gömülü testler için ek stil */
+        .embedded-test-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div id="home-page">
+    <div class="hero">
+        <button onclick="toggleDarkMode()" class="mode-toggle">🌙 Mod</button>
+        <h1>Selam Uzman Adayı! 👋</h1>
+        <p>Bugün hedeflerine bir adım daha yaklaşmaya ne dersin?</p>
+        <div class="quote-box" id="daily-quote">"Başarı, her gün tekrarlanan küçük çabaların toplamıdır."</div>
+    </div>
+    <div class="container">
+        <div class="lesson-grid" id="lesson-list"></div>
+    </div>
+</div>
+
+<div id="sub-page" class="hidden">
+    <div class="container">
+        <div class="top-nav">
+            <button class="nav-icon-btn" onclick="goHome()">⬅ Geri</button>
+            <button class="nav-icon-btn" onclick="location.reload()">🏠</button>
+            <h2 id="sub-title" style="margin:0; font-size: 1rem; flex:1; font-weight: 800; color: var(--primary);"></h2>
+        </div>
+        
+        <div class="mode-selector" style="display:flex; gap:10px; margin-bottom:20px;">
+            <button id="mode-learn" class="tab-btn active" style="flex:1" onclick="setMode('learn')">📖 Öğrenme</button>
+            <button id="mode-exam" class="tab-btn" style="flex:1" onclick="setMode('exam')">⏱ Sınav</button>
+        </div>
+
+        <div id="learn-section">
+            <div id="weak-analysis" class="analysis-box hidden">
+                <div style="font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 5px;">⚠️ Zayıf Olduğun Konular</div>
+                <div id="analysis-list"></div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                <div class="lesson-card" onclick="showSpecialList('mistakes')" style="border-left: 5px solid var(--danger); padding:15px;"><b>❌ Yanlışlar</b></div>
+                <div class="lesson-card" onclick="showSpecialList('favs')" style="border-left: 5px solid var(--accent); padding:15px;"><b>⭐ Favoriler</b></div>
+            </div>
+
+            <div class="section-content">
+                <div id="main-accordion"></div>
+                
+                <div style="margin-top:20px; padding:15px; background:var(--bg); border-radius:15px;">
+                    <p style="font-weight:800; font-size:0.8rem; margin:0 0 10px 0; color:var(--primary);">🎯 KARMA ÇALIŞMA (SÜRESİZ)</p>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+                        <button class="btn-blue" style="font-size:0.7rem; padding:10px;" onclick="createMockExam(25, false, true)">25 Soru</button>
+                        <button class="btn-blue" style="font-size:0.7rem; padding:10px;" onclick="createMockExam(50, false, true)">50 Soru</button>
+                        <button class="btn-blue" style="font-size:0.7rem; padding:10px;" onclick="createMockExam(999, false, true)">Tümü</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="exam-section" class="hidden">
+            <div class="section-content" style="text-align: center; padding: 40px 20px;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">🏆</div>
+                <h3 style="margin-top:0;">Gerçek Sınav Deneyimi</h3>
+                <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 30px;">25 soru, 45 dakika. 7 Adet Seçme Zor Soru İçerir.</p>
+                <button class="btn-blue" style="padding: 18px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);" onclick="createMockExam(25, true, false)">SINAVI BAŞLAT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="test-page" class="hidden">
+    <div class="container" style="margin-top:20px;">
+        <div class="section-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <div id="q-counter" class="q-counter">Soru: 1/1</div>
+                <div style="display:flex; gap:15px; font-weight:800; font-size:0.85rem;">
+                    <span id="timer" style="color:var(--danger)">⏱ 45:00</span>
+                    <span id="score" style="color:var(--success)">D:0 | Y:0</span>
+                </div>
+            </div>
+            <div id="q-area"></div>
+            <div style="display:flex; gap:12px; margin-top:25px;">
+                <button class="btn-blue" style="background:#e2e8f0; color:#475569;" onclick="changeQuestion(-1)">⬅ Geri</button>
+                <button id="next-btn" class="btn-blue" onclick="changeQuestion(1)">İleri ➡</button>
+            </div>
+            <button id="finish-btn" class="btn-blue" style="margin-top:12px; background:var(--success); display:none;" onclick="finishExam()">Sınavı Tamamla</button>
+            <button class="btn-blue" style="width:100%; margin-top:20px; background:none; color:#94a3b8; font-size:0.8rem;" onclick="closeTest()">✕ Testten Ayrıl</button>
+        </div>
+    </div>
+</div>
+
+<script src="dar-kapsamli-mevzuat.js"></script>
+<script src="degerleme-esaslari.js"></script>
+<script src="insaat-muhasebe.js"></script>
+<script src="gayrimenkul-mevzuati.js"></script>
+
+<script>
+const data = { 
+    "sermaye-piyasasi": typeof darKapsamliData !== 'undefined' ? darKapsamliData : null, 
+    "degerleme-esaslari": typeof degerlemeEsaslariData !== 'undefined' ? degerlemeEsaslariData : null, 
+    "insaat-muhasebe": typeof insaatMuhasebeData !== 'undefined' ? insaatMuhasebeData : null, 
+    "gayrimenkul-mevzuati": typeof gayrimenkulMevzuatiData !== 'undefined' ? gayrimenkulMevzuatiData : null 
+};
+
+let activeKey = ""; let currentQs = []; let curIdx = 0; let answers = {}; let timer; let timeLeft = 45*60;
+let examMode = 'learn'; let isFinished = false; let isNoTimer = false;
+let currentTestUID = "";
+
+const quotes = [
+    "Başarı, her gün tekrarlanan küçük çabaların toplamıdır.",
+    "Bugün yapacağın bir soru, yarınki sınavda seni öne geçirebilir.",
+    "Zorluklar, başarının değerini artıran süslerdir.",
+    "Gayrimenkul Değerleme Uzmanı olmak için harika bir gün!",
+    "Erteleme, hayallerinin hırsızıdır. Şimdi başla."
+];
+
+const Storage = {
+    get: (key) => JSON.parse(localStorage.getItem(key) || '[]'),
+    save: (key, item) => { let list = Storage.get(key); if(!list.find(x => x.q === item.q)) { list.push(item); localStorage.setItem(key, JSON.stringify(list)); } },
+    remove: (key, item) => { let list = Storage.get(key); list = list.filter(x => x.q !== item.q); localStorage.setItem(key, JSON.stringify(list)); },
+    toggleFav: (q) => { let favs = Storage.get('favs'); if(favs.some(x => x.q === q.q)) Storage.remove('favs', q); else Storage.save('favs', q); renderQ(); },
+    isDone: (uid) => localStorage.getItem('done_'+uid) === 'true',
+    setDone: (uid, val) => localStorage.setItem('done_'+uid, val),
+    setLastPos: (uid, pos) => { if(uid) localStorage.setItem('pos_'+uid, pos); },
+    getLastPos: (uid) => { return parseInt(localStorage.getItem('pos_'+uid) || 0); },
+    saveAnswers: (uid, ans) => { if(uid) localStorage.setItem('ans_'+uid, JSON.stringify(ans)); },
+    getAnswers: (uid) => { return JSON.parse(localStorage.getItem('ans_'+uid) || '{}'); }
+};
+
+function toggleDone(e, uid) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const currentState = Storage.isDone(uid);
+    const newState = !currentState;
+    Storage.setDone(uid, newState);
+    if(newState) { Storage.setLastPos(uid, 0); Storage.saveAnswers(uid, {}); }
+    renderSubPageContent();
+    return false;
+}
+
+function initHome(){
+    const list = document.getElementById('lesson-list'); list.innerHTML = "";
+    const icons = ["📜", "⚖️", "🏗️", "🏠"];
+    let i = 0;
+    for(let key in data){
+        if(!data[key]) continue;
+        list.innerHTML += `
+            <div class="lesson-card" onclick="openSub('${key}')">
+                <div class="lesson-info">
+                    <div class="lesson-icon">${icons[i % 4]}</div>
+                    <div class="lesson-text">
+                        <h3>${data[key].title}</h3>
+                        <span>${data[key].sorular.length} Soru Havuzu</span>
+                    </div>
+                </div>
+                <div class="arrow-icon">➜</div>
+            </div>`;
+        i++;
+    }
+    document.getElementById('daily-quote').innerText = `"${quotes[Math.floor(Math.random()*quotes.length)]}"`;
+}
+
+function openSub(key){
+    activeKey = key;
+    document.getElementById('home-page').classList.add('hidden');
+    document.getElementById('sub-page').classList.remove('hidden');
+    document.getElementById('sub-title').innerText = data[key].title;
+    renderSubPageContent();
+    renderAnalysis();
+}
+
+function renderSubPageContent() {
+    const mainAccordion = document.getElementById('main-accordion');
+    mainAccordion.innerHTML = (data[activeKey].subTopics || []).map(topic => {
+        const topicId = topic.id;
+        const ozetUID = `ozet_${activeKey}_${topicId}`;
+        const isOzetDone = Storage.isDone(ozetUID);
+        
+        // Bu konuya ait testleri hazırla
+        const topicQs = data[activeKey].sorular.filter(q => q.bolum == topicId);
+        let testsHTML = "";
+        for (let i = 0; i < topicQs.length; i += 25) {
+            const testNum = (i / 25) + 1;
+            const endIdx = Math.min(i + 25, topicQs.length);
+            const testUID = `${activeKey}_${topicId}_${i}`;
+            const isTestDone = Storage.isDone(testUID);
+            testsHTML += `
+                <div class="embedded-test-card" onclick="startChunkedTest('${topicId}', ${i}, ${endIdx}, '${testUID}')">
+                    <span style="font-weight:600;">📝 Test ${testNum} (${i+1}-${endIdx})</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="check-icon ${isTestDone?'completed':''}" onclick="toggleDone(event, '${testUID}')">✔</span>
+                        <div class="arrow-icon" style="width:20px; height:20px; font-size:0.5rem; margin:0;">➜</div>
+                    </div>
+                </div>`;
+        }
+
+        return `
+        <div class="topic-header ${isOzetDone?'completed-header':''}" onclick="handleAccordion(event, '${ozetUID}', this)">
+            <span style="flex:1; padding-right:10px;">${topic.title}</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="check-icon ${isOzetDone?'completed':''}" onclick="toggleDone(event, '${ozetUID}')">✔</span>
+                <span>▾</span>
+            </div>
+        </div>
+        <div class="topic-content hidden" style="padding:15px; background:var(--card-bg); border: 1px solid var(--border); border-radius:12px; margin-bottom:10px;">
+            <div style="margin-bottom:15px; font-size:0.85rem; line-height:1.7;">
+                <b style="color:var(--primary)">📖 Konu Özeti:</b><br>
+                ${(data[activeKey].ozetler && data[activeKey].ozetler[topicId]) || "Özet hazırlanıyor..."}
+            </div>
+            <div style="border-top:1px solid var(--border); pt:10px;">
+                <b style="color:var(--primary); font-size:0.8rem;">🎯 Konu Testleri:</b>
+                ${testsHTML || "<p style='font-size:0.7rem'>Bu konu için henüz test bulunmuyor.</p>"}
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function handleAccordion(e, uid, el) {
+    if (e.target.classList.contains('check-icon')) return;
+    el.nextElementSibling.classList.toggle('hidden');
+}
+
+function renderAnalysis() {
+    const analysisBox = document.getElementById('weak-analysis');
+    const analysisList = document.getElementById('analysis-list');
+    const mistakes = Storage.get('mistakes').filter(q => data[activeKey].sorular.some(s => s.q === q.q));
+    if (mistakes.length === 0) { analysisBox.classList.add('hidden'); return; }
+    const counts = {};
+    mistakes.forEach(q => { counts[q.bolum] = (counts[q.bolum] || 0) + 1; });
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    analysisList.innerHTML = sorted.map(([id, count]) => {
+        const topic = data[activeKey].subTopics.find(t => t.id == id);
+        return `<div class="analysis-item"><span>${topic ? topic.title : 'Genel'}</span><b>${count} Hata</b></div>`;
+    }).join('');
+    analysisBox.classList.remove('hidden');
+}
+
+function startChunkedTest(topicId, start, end, uid) {
+    currentTestUID = uid;
+    const allTopicQs = data[activeKey].sorular.filter(q => q.bolum == topicId);
+    currentQs = allTopicQs.slice(start, end);
+    isNoTimer = false;
+    curIdx = Storage.getLastPos(uid);
+    if(curIdx >= currentQs.length) curIdx = 0;
+    answers = Storage.getAnswers(uid);
+    setupTest(true);
+}
+
+function setMode(m) {
+    examMode = m;
+    document.getElementById('mode-learn').classList.toggle('active', m === 'learn');
+    document.getElementById('mode-exam').classList.toggle('active', m === 'exam');
+    document.getElementById('learn-section').classList.toggle('hidden', m !== 'learn');
+    document.getElementById('exam-section').classList.toggle('hidden', m !== 'exam');
+}
+
+function handleAnswer(idx){
+    if((examMode === 'learn' || isFinished) && answers[curIdx] !== undefined) return;
+    answers[curIdx] = idx;
+    Storage.saveAnswers(currentTestUID, answers);
+    if(examMode === 'learn' && !isFinished) {
+        if(idx !== currentQs[curIdx].correct) Storage.save('mistakes', currentQs[curIdx]);
+        else Storage.remove('mistakes', currentQs[curIdx]);
+    }
+    updateScore();
+    renderQ();
+}
+
+function createMockExam(num, isOnlineTest = false, noTimer = false) {
+    currentTestUID = ""; 
+    answers = {}; 
+    let allQs = data[activeKey].sorular;
+    let zorQs = allQs.filter(q => q.bolum == 'karma' || q.bolum == 100 || q.isHard == true);
+    if(zorQs.length < 7) zorQs = [...allQs].sort(() => Math.random() - 0.5).slice(0, 7);
+    else zorQs = [...zorQs].sort(() => Math.random() - 0.5).slice(0, 7);
+    let otherQs = allQs.filter(q => !zorQs.includes(q));
+    otherQs = [...otherQs].sort(() => Math.random() - 0.5).slice(0, num - 7);
+    currentQs = [...zorQs, ...otherQs].sort(() => Math.random() - 0.5);
+    isNoTimer = noTimer;
+    if(isOnlineTest) { examMode = 'exam'; isFinished = false; } else { examMode = 'learn'; }
+    setupTest();
+}
+
+function showSpecialList(key) {
+    currentTestUID = "";
+    answers = {}; 
+    let lessonQs = data[activeKey].sorular.map(s => s.q);
+    currentQs = Storage.get(key).filter(q => lessonQs.includes(q.q));
+    if(currentQs.length === 0) return alert("Bu ders için henüz kayıtlı soru yok.");
+    examMode = 'learn'; isNoTimer = true; setupTest();
+}
+
+function setupTest(keepData = false) {
+    document.getElementById('sub-page').classList.add('hidden');
+    document.getElementById('test-page').classList.remove('hidden');
+    if(!keepData) { curIdx = 0; answers = {}; }
+    timeLeft = 45 * 60; isFinished = false;
+    document.getElementById('finish-btn').style.display = 'none';
+    if(isNoTimer) document.getElementById('timer').innerText = "✨ Serbest Çalışma";
+    updateScore(); 
+    renderQ(); if(!isNoTimer) startTimer();
+    window.scrollTo(0,0);
+}
+
+function renderQ(){
+    const q = currentQs[curIdx];
+    Storage.setLastPos(currentTestUID, curIdx);
+    document.getElementById('q-counter').innerText = `Soru: ${curIdx + 1}/${currentQs.length}`;
+    if(!isFinished) {
+        document.getElementById('finish-btn').style.display = (curIdx === currentQs.length - 1) ? 'block' : 'none';
+    }
+    const isFav = Storage.get('favs').some(x => x.q === q.q);
+    let opts = q.options.map((o,i) => {
+        let cls = "option";
+        if((examMode === 'learn' || isFinished) && answers[curIdx] !== undefined) {
+            if(i === q.correct) cls += " selected-correct";
+            else if(i === answers[curIdx]) cls += " selected-wrong";
+        } else {
+            if(i === answers[curIdx]) cls += " selected";
+        }
+        return `<div class="${cls}" onclick="handleAnswer(${i})">${String.fromCharCode(65+i)}) ${o}</div>`;
+    }).join('');
+    document.getElementById('q-area').innerHTML = `
+        <button class="fav-btn ${isFav?'active':''}" onclick="Storage.toggleFav(currentQs[curIdx])">⭐</button>
+        <p style='color:var(--primary); font-weight:800; font-size:0.75rem; margin-bottom:5px; text-transform:uppercase;'>Soru ${curIdx+1}</p>
+        <span style="font-size: 1.05rem; font-weight:700; display:block; margin-bottom:20px; color:var(--text);">${q.q}</span>
+        ${opts}
+        ${((examMode==='learn'||isFinished) && answers[curIdx]!==undefined && q.exp) ? `<div style="margin-top:15px; padding:15px; background:rgba(37,99,235,0.05); border-radius:12px; font-size:0.85rem; border-left:4px solid var(--primary); color:var(--text);"><b>💡 Çözüm:</b><br>${q.exp}</div>` : ''}`;
+}
+
+function finishExam() { 
+    isFinished = true; clearInterval(timer); 
+    if(currentTestUID) {
+        Storage.setDone(currentTestUID, true);
+        Storage.setLastPos(currentTestUID, 0);
+        Storage.saveAnswers(currentTestUID, {}); 
+    }
+    let d=0, y=0; 
+    currentQs.forEach((q, i) => { 
+        if(answers[i] !== undefined) {
+            if(answers[i] === q.correct) d++; 
+            else { y++; Storage.save('mistakes', q); }
+        }
+    });
+    const puan = ((d / currentQs.length) * 100).toFixed(0);
+    const viewMistakes = confirm(`Test Bitti!\n\nBaşarı Puanı: ${puan}/100\nDoğru: ${d}\nYanlış: ${y}\n\nSadece yanlış yaptığınız soruları incelemek ister misiniz?`);
+    if(viewMistakes) {
+        let mistakesOnly = currentQs.filter((q, i) => answers[i] !== undefined && answers[i] !== q.correct);
+        if(mistakesOnly.length > 0) { currentQs = mistakesOnly; curIdx = 0; answers = {}; examMode = 'learn'; isFinished = true; renderQ(); return;}
+    } 
+    closeTest(); // Sınav bittiğinde otomatik dön
+}
+
+function updateScore(){ 
+    let d=0, y=0; 
+    for(let i=0; i<currentQs.length; i++) { if(answers[i] !== undefined) { if(answers[i] === currentQs[i].correct) d++; else y++; } } 
+    document.getElementById('score').innerText = `D:${d} | Y:${y}`; 
+}
+
+function changeQuestion(d){ let n = curIdx + d; if(n >= 0 && n < currentQs.length){ curIdx = n; renderQ(); window.scrollTo(0,0); } }
+function startTimer(){ clearInterval(timer); timer = setInterval(() => { timeLeft--; let m = Math.floor(timeLeft/60), s = timeLeft%60; document.getElementById('timer').innerText = `⏱ ${m}:${s<10?'0'+s:s}`; if(timeLeft <= 0) { clearInterval(timer); finishExam(); } }, 1000); }
+function toggleDarkMode() { document.body.classList.toggle('dark-mode'); localStorage.setItem('darkMode', document.body.classList.contains('dark-mode')); }
+function closeTest() { clearInterval(timer); document.getElementById('test-page').classList.add('hidden'); document.getElementById('sub-page').classList.remove('hidden'); renderSubPageContent(); renderAnalysis(); }
+function goHome() { document.getElementById('sub-page').classList.add('hidden'); document.getElementById('home-page').classList.remove('hidden'); }
+window.onload = () => { if(localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark-mode'); initHome(); };
+</script>
+</body>
+</html>
